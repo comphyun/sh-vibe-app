@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재무 정보 대시보드</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; background-color: #f4f4f9; }
+        .container { max-width: 800px; margin: auto; padding: 2em; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1em; align-items: flex-end; margin-bottom: 2em; }
+        .form-grid div { display: flex; flex-direction: column; }
+        label { margin-bottom: 0.5em; font-weight: bold; color: #555; }
+        input, select, button { padding: 10px; font-size: 16px; border: 1px solid #ddd; border-radius: 4px; }
+        button { background-color: #397fe7; color: white; cursor: pointer; border: none; }
+        button:hover { background-color: #2868c7; }
+        #chart-container { margin-top: 2em; }
+        a { color: #397fe7; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        #kpi-cards-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1em; margin-bottom: 2em; }
+        .kpi-card { background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 1.5em; text-align: center; }
+        .kpi-title { font-size: 1em; font-weight: bold; color: #6c757d; margin-bottom: 0.5em; }
+        .kpi-value { font-size: 1.8em; font-weight: bold; color: #343a40; }
+
+        .chart-grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2em; margin-bottom: 2em; }
+        .chart-container { background-color: #fff; padding: 1em; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    </style>
+    <!-- Chart.js 라이브러리 로드 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <p><a href="index.html">&larr; 회사 검색으로 돌아가기</a></p>
+        <h1>재무 정보 시각화</h1>
+
+        <div class="form-grid">
+            <div>
+                <label for="corp-code">회사 고유번호</label>
+                <input type="text" id="corp-code" placeholder="예: 00126380">
+            </div>
+            <div>
+                <label for="bsns-year">사업연도</label>
+                <select id="bsns-year"></select>
+            </div>
+            <div>
+                <label for="reprt-code">보고서 종류</label>
+                <select id="reprt-code">
+                    <option value="11011">사업보고서 (연간)</option>
+                    <option value="11013">1분기보고서</option>
+                    <option value="11012">반기보고서</option>
+                    <option value="11014">3분기보고서</option>
+                </select>
+            </div>
+            <div>
+                <button id="fetch-button">재무 정보 조회</button>
+                <button id="ai-analysis-button" style="background-color: #28a745; margin-top: 1em;">AI 재무 분석 보기</button>
+            </div>
+        </div>
+
+        <div id="ai-analysis-container" class="chart-container" style="display: none; margin-bottom: 2em;"></div>
+
+        <div id="kpi-cards-container"></div>
+
+        <div class="chart-grid-container">
+            <div id="bs-chart-container" class="chart-container">
+                <canvas id="bs-chart"></canvas>
+            </div>
+            <div id="is-chart-container" class="chart-container">
+                <canvas id="is-chart"></canvas>
+            </div>
+        </div>
+
+        <div id="trend-chart-container" class="chart-container">
+            <canvas id="trend-chart"></canvas>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
