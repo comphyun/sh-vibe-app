@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-input');
     const resultsList = document.getElementById('results');
-    const API_URL = 'http://127.0.0.1:8000'; // 로컬 FastAPI 서버 주소
+    const API_URL = ''; // 로컬 FastAPI 서버 주소
 
     const search = async (query) => {
         if (query.length === 0) {
